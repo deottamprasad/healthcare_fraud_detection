@@ -27,7 +27,7 @@ print(f"Starting to stream data to topic '{MQTT_TOPIC}'...")
 try:
     for index,row in df.iterrows():
         selected_columns = ['dur', 'proto', 'service', 'sbytes', 'dbytes', 'sttl', 'dttl', 'sload']
-        payload = json[selected_columns].dumps(row.to_dict())
+        payload = json.dumps(row[selected_columns].to_dict())
         client.publish(MQTT_TOPIC,payload)
         print(f"Published {payload}")
         time.sleep(2)
