@@ -26,7 +26,8 @@ print(f"Starting to stream data to topic '{MQTT_TOPIC}'...")
 
 try:
     for index,row in df.iterrows():
-        payload = json.dumps(row.to_dict())
+        selected_columns = ['Patient ID', 'Timestamp', 'Heart Rate (bpm)', 'Temperature (°C)', 'Blood Pressure (mmHg)']
+        payload = json.dumps(row[selected_columns].to_dict())
         client.publish(MQTT_TOPIC,payload)
         print(f"Published {payload}")
         time.sleep(2)
