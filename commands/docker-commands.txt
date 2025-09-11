@@ -1,0 +1,7 @@
+docker-compose up -d
+
+docker down
+
+docker ps
+
+docker exec -it <container-id> psql -U admin -d healthcaredt
